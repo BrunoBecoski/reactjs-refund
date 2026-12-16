@@ -1,5 +1,7 @@
 import { Outlet } from "react-router";
 
+import { Button } from "../components/button";
+
 export function Layout() {
   return (
     <div className="max-w-7xl mx-auto">
@@ -43,7 +45,9 @@ export function Layout() {
           />
         </svg>
 
-        <div></div>
+        <div>
+          <Button>Nova solicitação</Button>
+        </div>
       </header>
 
       <main>
