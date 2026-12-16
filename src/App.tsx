@@ -1,11 +1,15 @@
-import { Logo } from "./components/logo";
+import { BrowserRouter, Route, Routes } from "react-router";
+
+import { Layout } from "./pages/layout";
 
 export function App() {
   return (
-    <main className="bg-gray-400">
-      <Logo />
-
-      <h2 className="text-gray-100">Solicitações</h2>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<></>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
