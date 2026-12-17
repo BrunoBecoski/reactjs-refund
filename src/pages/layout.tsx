@@ -1,11 +1,12 @@
 import { Outlet } from "react-router";
 
 import { Button } from "../components/button";
+import { NavLink } from "../components/navLink";
 
 export function Layout() {
   return (
     <div className="max-w-7xl mx-auto">
-      <header className="my-10">
+      <header className="my-10 flex items-center justify-between">
         <svg
           width="102"
           height="32"
@@ -45,8 +46,9 @@ export function Layout() {
           />
         </svg>
 
-        <div>
-          <Button>Nova solicitação</Button>
+        <div className="flex items-center gap-4">
+          <NavLink>Solicitações de reembolso</NavLink>
+          <Button className="w-fit">Nova solicitação</Button>
         </div>
       </header>
 
