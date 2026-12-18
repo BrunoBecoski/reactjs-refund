@@ -1,5 +1,6 @@
 import { Container } from "../components/container";
 import { Input } from "../components/input";
+import { IconButton } from "../components/iconButton";
 
 export function PageRequests() {
   return (
@@ -8,8 +9,9 @@ export function PageRequests() {
         Solicitações
       </h1>
 
-      <div className="flex gap-6 mt-6 pb-6 border-b border-gray-400">
+      <div className="flex gap-3 mt-6 pb-6 border-b border-gray-400">
         <Input placeholder="Pesquisar pelo nome" className="w-full" />
+        <IconButton icon="MagnifyingGlass" />
       </div>
     </Container>
   );

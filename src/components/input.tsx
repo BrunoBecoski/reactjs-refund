@@ -12,10 +12,10 @@ export function Input({ title, className, ...props }: InputProps) {
         <span
           className={cn(
             `
-        block mb-2 text-[0.625rem] leading-3.5 font-bold uppercase 
-        text-gray-200
-        group-focus-within/input:text-green-100
-        `,
+              block mb-2 text-[0.625rem] leading-3.5 font-bold uppercase 
+              text-gray-200
+              group-focus-within/input:text-green-100
+            `,
           )}
         >
           {title}
