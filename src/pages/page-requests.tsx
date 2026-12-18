@@ -1,8 +1,20 @@
+import { useEffect } from "react";
+
+import { fetcher } from "../helpers/api";
 import { Container } from "../components/container";
 import { Input } from "../components/input";
 import { IconButton } from "../components/iconButton";
 
 export function PageRequests() {
+  async function getRefunds() {
+    const refunds = await fetcher("/refunds");
+    console.log(refunds);
+  }
+
+  useEffect(() => {
+    getRefunds();
+  }, []);
+
   return (
     <Container>
       <h1 className="text-xl font-bold leading-5 text-gray-100">
