@@ -13,7 +13,7 @@ export function IconButton({ icon, className, ...props }: IconButtonProps) {
     <button
       className={cn(
         `
-         flex items-center justify-center min-w-12 min-h-12 rounded-lg cursor-pointer
+         flex items-center justify-center min-w-12 max-w-12 min-h-12 max-h-12 rounded-lg cursor-pointer
         bg-green-100
         hover:not-disabled:bg-green-200 
         disabled:opacity-50 disabled:cursor-not-allowed`,
