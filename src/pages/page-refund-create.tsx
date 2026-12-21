@@ -2,6 +2,7 @@ import { Button } from "../components/button";
 import { Container } from "../components/container";
 import { IconButton } from "../components/iconButton";
 import { Input } from "../components/input";
+import { Select } from "../components/select";
 
 export function PageRefundCreate() {
   return (
@@ -18,7 +19,7 @@ export function PageRefundCreate() {
       <form className="flex flex-col gap-6">
         <Input title="Nome da solicitação" className="flex-1" />
         <div className="flex gap-4">
-          <Input title="Categoria" />
+          <Select />
           <Input title="Valor" type="number" placeholder="0,00" />
         </div>
 
