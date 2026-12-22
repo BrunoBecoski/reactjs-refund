@@ -2,13 +2,13 @@ import type { ComponentProps } from "react";
 import cn from "classnames";
 
 interface InputProps extends ComponentProps<"input"> {
-  title?: string;
+  label?: string;
 }
 
-export function Input({ title, className, ...props }: InputProps) {
+export function Input({ label, className, ...props }: InputProps) {
   return (
     <label className={cn("w-full group/input", className)}>
-      {title && (
+      {label && (
         <span
           className={cn(
             `
@@ -18,7 +18,7 @@ export function Input({ title, className, ...props }: InputProps) {
             `,
           )}
         >
-          {title}
+          {label}
         </span>
       )}
       <input

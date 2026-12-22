@@ -1,14 +1,22 @@
-export function Select() {
+import type { ComponentProps } from "react";
+
+interface SelectProps extends ComponentProps<"select"> {
+  label: string;
+  items: {
+    title: string;
+    value: string;
+  }[];
+}
+
+export function Select({ label, items, ...props }: SelectProps) {
   return (
     <label>
-      Categoria
-      <select>
+      {label}
+      <select {...props}>
         <option value="">Selecione</option>
-        <option value="">Alimentação</option>
-        <option value="">Hospedagem</option>
-        <option value="">Transporte</option>
-        <option value="">Serviços</option>
-        <option value="">Outros</option>
+        {items.map((item) => (
+          <option value={item.value}>{item.title}</option>
+        ))}
       </select>
     </label>
   );

@@ -19,7 +19,17 @@ export function PageRefundCreate() {
       <form className="flex flex-col gap-6">
         <Input title="Nome da solicitação" className="flex-1" />
         <div className="flex gap-4">
-          <Select />
+          <Select
+            label="Categoria"
+            items={[
+              { title: "Alimentação ", value: "alimentation " },
+              { title: " Hospedagem", value: "accommodation " },
+              { title: " Transporte", value: "transport " },
+              { title: "Serviços ", value: " services" },
+              { title: "Outros ", value: "others" },
+            ]}
+          />
+
           <Input title="Valor" type="number" placeholder="0,00" />
         </div>
 
