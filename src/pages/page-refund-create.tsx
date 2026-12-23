@@ -17,7 +17,7 @@ export function PageRefundCreate() {
       </div>
 
       <form className="flex flex-col gap-6">
-        <Input title="Nome da solicitação" className="flex-1" />
+        <Input label="Nome da solicitação" className="flex-1" />
         <div className="flex gap-4">
           <Select
             label="Categoria"
@@ -30,11 +30,16 @@ export function PageRefundCreate() {
             ]}
           />
 
-          <Input title="Valor" type="number" placeholder="0,00" />
+          <Input
+            label="Valor"
+            type="number"
+            placeholder="0,00"
+            className="flex-1"
+          />
         </div>
 
         <div className="flex items-end">
-          <Input title="Componente" />
+          <Input label="Componente" />
           <IconButton icon="CloudArrowUp" />
         </div>
 
