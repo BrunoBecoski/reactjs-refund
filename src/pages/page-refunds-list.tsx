@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { fetcher } from "../helpers/api";
 import { Container } from "../components/container";
 import { Input } from "../components/input";
-import { IconButton } from "../components/iconButton";
+import { IconButton } from "../components/icon-button";
 
 export function PageRefundsList() {
   async function getRefunds() {

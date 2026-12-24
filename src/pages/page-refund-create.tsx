@@ -1,7 +1,7 @@
 import { Button } from "../components/button";
 import { Container } from "../components/container";
-import { IconButton } from "../components/iconButton";
 import { Input } from "../components/input";
+import { InputFile } from "../components/input-file";
 import { Select } from "../components/select";
 
 export function PageRefundCreate() {
@@ -38,10 +38,7 @@ export function PageRefundCreate() {
           />
         </div>
 
-        <div className="flex items-end">
-          <Input label="Componente" />
-          <IconButton icon="CloudArrowUp" />
-        </div>
+        <InputFile label="Comprovante" />
 
         <Button>Enviar</Button>
       </form>

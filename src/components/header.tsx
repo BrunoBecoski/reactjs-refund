@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router";
 
 import { Button } from "./button";
-import { NavLink } from "./navLink";
+import { NavLink } from "./nav-link";
 
 export function Header() {
   const navigate = useNavigate();

@@ -38,7 +38,7 @@ export function Select({ label, items, className, ...props }: SelectProps) {
           <span
             className={cn(
               `
-                block mb-2 text-[0.625rem] leading-3.5  uppercase 
+                block mb-2 text-[0.625rem] leading-3.5 uppercase 
                 text-gray-200
               `,
             )}
@@ -49,7 +49,7 @@ export function Select({ label, items, className, ...props }: SelectProps) {
         <Trigger
           className={cn(
             `
-              flex w-full items-center justify-between p-4 border rounded-md text-sm leading-4.5 text-gray-100 cursor-pointer outline-none
+              flex w-full h-12.5 items-center justify-between p-4 border rounded-md text-sm leading-4.5 text-gray-100 cursor-pointer outline-none
             border-gray-300
               focus:border-[1.5px] focus:border-green-100 
           `,
