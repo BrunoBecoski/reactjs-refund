@@ -1,10 +1,38 @@
+import { FormProvider, useForm } from "react-hook-form";
+import { z } from "zod";
+
 import { Button } from "../components/button";
 import { Container } from "../components/container";
 import { Input } from "../components/input";
 import { InputFile } from "../components/input-file";
 import { Select } from "../components/select";
 
+const refundCreateFormSchema = z.object({
+  title: z.string().min(5, { error: "Título obrigatório" }),
+  category: z.string({ error: "Categoria obrigatório" }),
+  value: z.number({ error: "Valor obrigatório" }).positive(),
+  receipt: z.instanceof(FileList).refine((file) => file.length > 0, {
+    error: "PDF obrigatório",
+  }),
+});
+
+type RefundCreateFormSchemaType = z.infer<typeof refundCreateFormSchema>;
+
 export function PageRefundCreate() {
+  const methods = useForm<RefundCreateFormSchemaType>({
+    defaultValues: { title: "", category: "", value: 0, receipt: undefined },
+  });
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = methods;
+
+  function onHandleSubmit(payload: RefundCreateFormSchemaType) {
+    console.log(payload);
+  }
+
   return (
     <Container className="flex flex-col w-lg mx-auto">
       <div className="space-y-3 mb-10">
@@ -16,32 +44,43 @@ export function PageRefundCreate() {
         </p>
       </div>
 
-      <form className="flex flex-col gap-6">
-        <Input label="Nome da solicitação" className="flex-1" />
-        <div className="flex gap-4">
-          <Select
-            label="Categoria"
-            items={[
-              { title: "Alimentação ", value: "alimentation " },
-              { title: " Hospedagem", value: "accommodation " },
-              { title: " Transporte", value: "transport " },
-              { title: "Serviços ", value: " services" },
-              { title: "Outros ", value: "others" },
-            ]}
-          />
-
+      <FormProvider {...methods}>
+        <form
+          onSubmit={handleSubmit(onHandleSubmit)}
+          className="flex flex-col gap-6"
+        >
           <Input
-            label="Valor"
-            type="number"
-            placeholder="0,00"
+            {...register("title")}
+            label="Nome da solicitação"
             className="flex-1"
           />
-        </div>
+          <div className="flex gap-4">
+            <Select
+              name="category"
+              label="Categoria"
+              items={[
+                { title: "Alimentação ", value: "alimentation " },
+                { title: " Hospedagem", value: "accommodation " },
+                { title: " Transporte", value: "transport " },
+                { title: "Serviços ", value: " services" },
+                { title: "Outros ", value: "others" },
+              ]}
+            />
 
-        <InputFile label="Comprovante" />
+            <Input
+              label="Valor"
+              type="number"
+              placeholder="0,00"
+              className="flex-1"
+              {...register("value")}
+            />
+          </div>
 
-        <Button>Enviar</Button>
-      </form>
+          <InputFile label="Comprovante" {...register("receipt")} />
+
+          <Button type="submit">Enviar</Button>
+        </form>
+      </FormProvider>
     </Container>
   );
 }

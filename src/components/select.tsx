@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import { useController, useFormContext } from "react-hook-form";
 import cn from "classnames";
 import {
   Content,
@@ -22,17 +22,37 @@ import {
   CheckIcon,
 } from "@phosphor-icons/react";
 
-interface SelectProps extends ComponentProps<"select"> {
+interface SelectProps {
   label: string;
   items: {
     title: string;
     value: string;
   }[];
+  name: string;
+  placeholder?: string;
+  disabled?: boolean;
 }
 
-export function Select({ label, items, className, ...props }: SelectProps) {
+export function Select({
+  label,
+  items,
+  name,
+  placeholder = "Selecione",
+  disabled,
+}: SelectProps) {
+  const { control } = useFormContext();
+  const { field } = useController({
+    name,
+    control,
+  });
+
   return (
-    <Root>
+    <Root
+      name={field.name}
+      value={field.value ?? ""}
+      onValueChange={field.onChange}
+      disabled={disabled || field.disabled}
+    >
       <div className="flex-1">
         {label && (
           <span
@@ -47,16 +67,15 @@ export function Select({ label, items, className, ...props }: SelectProps) {
           </span>
         )}
         <Trigger
-          className={cn(
-            `
+          ref={field.ref}
+          onBlur={field.onBlur}
+          className={`
               flex w-full h-12.5 items-center justify-between p-4 border rounded-md text-sm leading-4.5 text-gray-100 cursor-pointer outline-none
             border-gray-300
               focus:border-[1.5px] focus:border-green-100 
-          `,
-            className,
-          )}
+          `}
         >
-          <Value placeholder="Selecione" />
+          <Value placeholder={placeholder} />
           <Icon>
             <CaretDownIcon
               size={20}
