@@ -1,11 +1,42 @@
-import type { ComponentProps } from "react";
+import type { ChangeEvent, ComponentProps } from "react";
 import cn from "classnames";
+
+function formatTitle(value: string) {
+  return value
+    .replace(/[^a-zA-ZÀ-ÿ\s]/g, "")
+    .replace(/ {2,}/g, " ")
+    .trimStart()
+    .toLowerCase()
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
 
 interface InputProps extends ComponentProps<"input"> {
   label?: string;
+  formatter?: "title" | "value";
 }
 
-export function Input({ label, className, ...props }: InputProps) {
+export function Input({
+  label,
+  formatter,
+  onChange,
+  className,
+  ...props
+}: InputProps) {
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    const value = event.target.value;
+
+    if (formatter === "title") {
+      event.target.value = formatTitle(value);
+    }
+    if (formatter === "value") {
+      event.target.value = value;
+    }
+
+    onChange?.(event);
+  }
+
   return (
     <label className={cn("w-full group", className)}>
       {label && (
@@ -28,6 +59,7 @@ export function Input({ label, className, ...props }: InputProps) {
           border-gray-300
           focus:border-[1.5px] focus:border-green-100
           `}
+        onChange={handleChange}
         {...props}
       />
     </label>

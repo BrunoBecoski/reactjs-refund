@@ -10,7 +10,7 @@ import { Select } from "../components/select";
 const refundCreateFormSchema = z.object({
   title: z.string().min(5, { error: "Título obrigatório" }),
   category: z.string({ error: "Categoria obrigatório" }),
-  value: z.number({ error: "Valor obrigatório" }).positive(),
+  value: z.string({ error: "Valor obrigatório" }),
   receipt: z.instanceof(FileList).refine((file) => file.length > 0, {
     error: "PDF obrigatório",
   }),
@@ -20,7 +20,12 @@ type RefundCreateFormSchemaType = z.infer<typeof refundCreateFormSchema>;
 
 export function PageRefundCreate() {
   const methods = useForm<RefundCreateFormSchemaType>({
-    defaultValues: { title: "", category: "", value: 0, receipt: undefined },
+    defaultValues: {
+      title: "",
+      category: "",
+      value: "R$ 00,00",
+      receipt: undefined,
+    },
   });
 
   const {
@@ -50,9 +55,10 @@ export function PageRefundCreate() {
           className="flex flex-col gap-6"
         >
           <Input
-            {...register("title")}
             label="Nome da solicitação"
+            formatter="title"
             className="flex-1"
+            {...register("title")}
           />
           <div className="flex gap-4">
             <Select
@@ -69,9 +75,9 @@ export function PageRefundCreate() {
 
             <Input
               label="Valor"
-              type="number"
-              placeholder="0,00"
+              formatter="value"
               className="flex-1"
+              placeholder="00,00"
               {...register("value")}
             />
           </div>
