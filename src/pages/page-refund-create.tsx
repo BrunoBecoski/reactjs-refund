@@ -8,9 +8,18 @@ import { InputFile } from "../components/input-file";
 import { Select } from "../components/select";
 
 const refundCreateFormSchema = z.object({
-  title: z.string().min(5, { error: "Título obrigatório" }),
+  title: z
+    .string({ error: "Título obrigatório" })
+    .min(5, { error: "Título obrigatório" }),
   category: z.string({ error: "Categoria obrigatório" }),
-  value: z.string({ error: "Valor obrigatório" }),
+  value: z
+    .string({ error: "Valor obrigatório" })
+    .min(1, "Valor obrigatório")
+    .transform((value) => {
+      const numbersOnly = value.replace(/\D/g, "");
+      return numbersOnly ? Number(numbersOnly) / 100 : 0;
+    })
+    .pipe(z.number().positive("Valor deve ser positivo")),
   receipt: z.instanceof(FileList).refine((file) => file.length > 0, {
     error: "PDF obrigatório",
   }),
@@ -23,7 +32,7 @@ export function PageRefundCreate() {
     defaultValues: {
       title: "",
       category: "",
-      value: "R$ 00,00",
+      value: undefined,
       receipt: undefined,
     },
   });
@@ -77,7 +86,7 @@ export function PageRefundCreate() {
               label="Valor"
               formatter="value"
               className="flex-1"
-              placeholder="00,00"
+              placeholder="R$ 00,00"
               {...register("value")}
             />
           </div>

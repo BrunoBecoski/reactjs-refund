@@ -12,6 +12,16 @@ function formatTitle(value: string) {
     .join(" ");
 }
 
+function formatValue(value: string) {
+  return value
+    .replace(/[^0-9]/g, "")
+    .replace(/^0+/, "")
+    .padStart(4, "0")
+    .replace(/(\d{2})$/, ",$1")
+    .replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.")
+    .replace(/^/, "R$ ");
+}
+
 interface InputProps extends ComponentProps<"input"> {
   label?: string;
   formatter?: "title" | "value";
@@ -31,7 +41,7 @@ export function Input({
       event.target.value = formatTitle(value);
     }
     if (formatter === "value") {
-      event.target.value = value;
+      event.target.value = formatValue(value);
     }
 
     onChange?.(event);
