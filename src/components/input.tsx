@@ -53,7 +53,7 @@ export function Input({
         <span
           className={cn(
             `
-              block mb-2 text-[0.625rem] leading-3.5  uppercase 
+              block mb-2 text-[0.625rem] leading-3.5 uppercase 
               text-gray-200
               group-focus-within:text-green-100
             `,

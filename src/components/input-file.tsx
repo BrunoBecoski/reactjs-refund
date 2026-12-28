@@ -1,12 +1,28 @@
-import type { ComponentProps } from "react";
+import { useState, type ChangeEvent, type ComponentProps } from "react";
 import cn from "classnames";
 import { CloudArrowUpIcon } from "@phosphor-icons/react";
 
 interface InputFileProps extends ComponentProps<"input"> {
   label?: string;
+  name: string;
 }
 
-export function InputFile({ label, className, ...props }: InputFileProps) {
+export function InputFile({
+  label,
+  className,
+  onChange,
+  ...props
+}: InputFileProps) {
+  const [fileName, setFileName] = useState<string | null>(null);
+
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+
+    setFileName(file ? file.name : null);
+
+    onChange?.(event);
+  }
+
   return (
     <label className={cn("w-full group", className)}>
       {label && (
@@ -32,15 +48,22 @@ export function InputFile({ label, className, ...props }: InputFileProps) {
       >
         <input
           type="file"
+          accept="application/pdf"
           className="absolute opacity-0 pl-4 cursor-pointer text-sm leading-4.5 text-gray-200"
+          onChange={handleChange}
           {...props}
         />
-        <span className="text-sm leading-4.5 ml-4 text-gray-200">
-          Selecione um arquivo PDF
+        <span
+          className={cn(
+            "text-sm leading-4.5 ml-4",
+            fileName ? "text-gray-100 font-semibold" : "text-gray-200",
+          )}
+        >
+          {fileName ?? "Selecione um arquivo PDF"}
         </span>
         <div
           className={`
-            flex items-center justify-center size-12.5 cursor-pointer rounded-md
+            flex items-center justify-center min-w-12.5 max-w-12.5 min-h-12.5 max-h-12.5 cursor-pointer rounded-md
           bg-green-100 group-focus-within:bg-green-200 group-hover:bg-green-200
           `}
         >

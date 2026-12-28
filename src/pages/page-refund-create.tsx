@@ -20,9 +20,17 @@ const refundCreateFormSchema = z.object({
       return numbersOnly ? Number(numbersOnly) / 100 : 0;
     })
     .pipe(z.number().positive("Valor deve ser positivo")),
-  receipt: z.instanceof(FileList).refine((file) => file.length > 0, {
-    error: "PDF obrigatório",
-  }),
+  receipt: z
+    .instanceof(FileList)
+    .refine((file) => file.length > 0, {
+      error: "PDF obrigatório",
+    })
+    .refine(
+      (files) => files.length === 0 || files[0]?.type === "application/pdf",
+      {
+        error: "Arquivo deve ser um PDF",
+      },
+    ),
 });
 
 type RefundCreateFormSchemaType = z.infer<typeof refundCreateFormSchema>;
