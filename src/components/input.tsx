@@ -25,6 +25,7 @@ function formatValue(value: string) {
 interface InputProps extends ComponentProps<"input"> {
   label?: string;
   formatter?: "title" | "value";
+  error?: string;
 }
 
 export function Input({
@@ -32,6 +33,7 @@ export function Input({
   formatter,
   onChange,
   className,
+  error,
   ...props
 }: InputProps) {
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
@@ -48,30 +50,36 @@ export function Input({
   }
 
   return (
-    <label className={cn("w-full group", className)}>
-      {label && (
-        <span
-          className={cn(
-            `
+    <div>
+      <label className={cn("w-full group", className)}>
+        {label && (
+          <span
+            className={cn(
+              `
               block mb-2 text-[0.625rem] leading-3.5 uppercase 
               text-gray-200
               group-focus-within:text-green-100
             `,
-          )}
-        >
-          {label}
-        </span>
-      )}
-      <input
-        className={`
+            )}
+          >
+            {label}
+          </span>
+        )}
+        <input
+          className={`
           w-full h-12.5 p-4 border rounded-md text-sm leading-4.5 text-gray-100 outline-none
           placeholder:text-sm placeholder:leading-4.5 placeholder:text-gray-200
           border-gray-300
           focus:border-[1.5px] focus:border-green-100
           `}
-        onChange={handleChange}
-        {...props}
-      />
-    </label>
+          onChange={handleChange}
+          {...props}
+        />
+      </label>
+
+      <div className="h-3.5">
+        {error && <span className="text-[0.625rem] text-red-500">{error}</span>}
+      </div>
+    </div>
   );
 }

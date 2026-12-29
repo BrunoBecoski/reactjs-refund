@@ -1,5 +1,6 @@
 import { FormProvider, useForm } from "react-hook-form";
 import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button } from "../components/button";
 import { Container } from "../components/container";
@@ -7,11 +8,11 @@ import { Input } from "../components/input";
 import { InputFile } from "../components/input-file";
 import { Select } from "../components/select";
 
-const refundCreateFormSchema = z.object({
+const formSchema = z.object({
   title: z
     .string({ error: "Título obrigatório" })
     .min(5, { error: "Título obrigatório" }),
-  category: z.string({ error: "Categoria obrigatório" }),
+  category: z.string({ error: "Categoria obrigatória" }),
   value: z
     .string({ error: "Valor obrigatório" })
     .min(1, "Valor obrigatório")
@@ -33,13 +34,15 @@ const refundCreateFormSchema = z.object({
     ),
 });
 
-type RefundCreateFormSchemaType = z.infer<typeof refundCreateFormSchema>;
+type FormSchemaInputType = z.input<typeof formSchema>;
+type FormSchemaOutputType = z.output<typeof formSchema>;
 
 export function PageRefundCreate() {
-  const methods = useForm<RefundCreateFormSchemaType>({
+  const methods = useForm<FormSchemaInputType, any, FormSchemaOutputType>({
+    resolver: zodResolver(formSchema),
     defaultValues: {
-      title: "",
-      category: "",
+      title: undefined,
+      category: undefined,
       value: undefined,
       receipt: undefined,
     },
@@ -51,7 +54,7 @@ export function PageRefundCreate() {
     formState: { errors },
   } = methods;
 
-  function onHandleSubmit(payload: RefundCreateFormSchemaType) {
+  function onHandleSubmit(payload: FormSchemaOutputType) {
     console.log(payload);
   }
 
@@ -69,15 +72,16 @@ export function PageRefundCreate() {
       <FormProvider {...methods}>
         <form
           onSubmit={handleSubmit(onHandleSubmit)}
-          className="flex flex-col gap-6"
+          className="flex flex-col gap-5"
         >
           <Input
             label="Nome da solicitação"
             formatter="title"
             className="flex-1"
             {...register("title")}
+            error={methods.formState.errors.title?.message}
           />
-          <div className="flex gap-4">
+          <div className="grid grid-cols-[1fr_30%]  gap-4">
             <Select
               name="category"
               label="Categoria"
@@ -88,6 +92,7 @@ export function PageRefundCreate() {
                 { title: "Serviços ", value: " services" },
                 { title: "Outros ", value: "others" },
               ]}
+              error={errors.category?.message}
             />
 
             <Input
@@ -96,12 +101,19 @@ export function PageRefundCreate() {
               className="flex-1"
               placeholder="R$ 00,00"
               {...register("value")}
+              error={errors.value?.message}
             />
           </div>
 
-          <InputFile label="Comprovante" {...register("receipt")} />
+          <InputFile
+            label="Comprovante"
+            {...register("receipt")}
+            error={errors.receipt?.message}
+          />
 
-          <Button type="submit">Enviar</Button>
+          <Button type="submit" className="mt-2">
+            Enviar
+          </Button>
         </form>
       </FormProvider>
     </Container>
