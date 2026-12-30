@@ -23,15 +23,20 @@ const formSchema = z.object({
     .pipe(z.number().positive("Valor deve ser positivo")),
   receipt: z
     .instanceof(FileList)
-    .refine((file) => file.length > 0, {
-      error: "PDF obrigatório",
+    .refine((files) => files.length > 0, {
+      message: "Recibo obrigatório",
     })
     .refine(
-      (files) => files.length === 0 || files[0]?.type === "application/pdf",
+      (files) =>
+        files.length === 0 ||
+        ["image/jpeg", "image/png", "application/pdf"].includes(files[0].type),
       {
-        error: "Arquivo deve ser um PDF",
+        message: "O arquivo deve ser JPG, JPEG, PNG ou PDF",
       },
-    ),
+    )
+    .refine((files) => files.length === 0 || files[0].size <= 2 * 1024 * 1024, {
+      message: "O arquivo deve ter no máximo 2MB",
+    }),
 });
 
 type FormSchemaInputType = z.input<typeof formSchema>;
@@ -85,6 +90,8 @@ export function PageRefundCreate() {
             <Select
               name="category"
               label="Categoria"
+              placeholder="Selecione"
+              title="Selecione uma categoria"
               items={[
                 { title: "Alimentação ", value: "alimentation " },
                 { title: " Hospedagem", value: "accommodation " },
@@ -107,11 +114,13 @@ export function PageRefundCreate() {
 
           <InputFile
             label="Comprovante"
+            title="Selecione um arquivo (JPG, JPEG, PNG ou PDF)"
+            accept="jpg, .jpeg, .png, .pdf"
             {...register("receipt")}
             error={errors.receipt?.message}
           />
 
-          <Button type="submit" className="mt-2">
+          <Button type="submit" title="Enviar formulário" className="mt-2">
             Enviar
           </Button>
         </form>

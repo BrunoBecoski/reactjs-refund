@@ -29,7 +29,8 @@ interface SelectProps {
     value: string;
   }[];
   name: string;
-  placeholder?: string;
+  placeholder: string;
+  title: string;
   disabled?: boolean;
   error?: string;
 }
@@ -38,7 +39,8 @@ export function Select({
   label,
   items,
   name,
-  placeholder = "Selecione",
+  title,
+  placeholder,
   disabled,
   error,
 }: SelectProps) {
@@ -72,6 +74,7 @@ export function Select({
           <Trigger
             ref={field.ref}
             onBlur={field.onBlur}
+            title={title}
             className={`
               flex w-full h-12.5 items-center justify-between p-4 border rounded-md text-sm leading-4.5 text-gray-100 cursor-pointer outline-none
             border-gray-300

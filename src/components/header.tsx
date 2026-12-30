@@ -7,7 +7,7 @@ export function Header() {
   const navigate = useNavigate();
 
   return (
-    <header className="my-10 flex items-center justify-between">
+    <header className="m-10 flex items-center justify-between">
       <button
         onClick={() => navigate("/")}
         className="cursor-pointer fill-green-100 hover:fill-green-200"

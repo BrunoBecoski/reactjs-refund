@@ -3,8 +3,9 @@ import cn from "classnames";
 import { CloudArrowUpIcon } from "@phosphor-icons/react";
 
 interface InputFileProps extends ComponentProps<"input"> {
-  label?: string;
+  label: string;
   name: string;
+  accept: string;
   error?: string;
 }
 
@@ -13,6 +14,7 @@ export function InputFile({
   className,
   onChange,
   error,
+  title,
   ...props
 }: InputFileProps) {
   const [fileName, setFileName] = useState<string | null>(null);
@@ -43,6 +45,7 @@ export function InputFile({
           </span>
         )}
         <div
+          title={title}
           className={`
           flex items-center justify-between border rounded-md cursor-pointer
         border-gray-300
@@ -51,7 +54,6 @@ export function InputFile({
         >
           <input
             type="file"
-            accept="application/pdf"
             className="absolute opacity-0 pl-4 cursor-pointer text-sm leading-4.5 text-gray-200"
             onChange={handleChange}
             {...props}
@@ -62,7 +64,7 @@ export function InputFile({
               fileName ? "text-gray-100 font-semibold" : "text-gray-200",
             )}
           >
-            {fileName ?? "Selecione um arquivo PDF"}
+            {fileName ?? "Selecione um arquivo"}
           </span>
           <div
             className={`
