@@ -1,14 +1,16 @@
+import { useNavigate } from "react-router";
 import { FormProvider, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import { useRefund } from "../hooks/use-refund";
 import { Button } from "../components/button";
 import { Container } from "../components/container";
 import { Input } from "../components/input";
 import { InputFile } from "../components/input-file";
 import { Select } from "../components/select";
 
-const formSchema = z.object({
+const createRefundFormSchema = z.object({
   title: z
     .string({ error: "Título obrigatório" })
     .min(5, { error: "Título obrigatório" }),
@@ -39,12 +41,21 @@ const formSchema = z.object({
     }),
 });
 
-type FormSchemaInputType = z.input<typeof formSchema>;
-type FormSchemaOutputType = z.output<typeof formSchema>;
+type CreateRefundFormSchemaInputType = z.input<typeof createRefundFormSchema>;
+export type CreateRefundFormSchemaOutputType = z.output<
+  typeof createRefundFormSchema
+>;
 
 export function PageRefundCreate() {
-  const methods = useForm<FormSchemaInputType, any, FormSchemaOutputType>({
-    resolver: zodResolver(formSchema),
+  const navigate = useNavigate();
+  const { createRefund } = useRefund();
+
+  const methods = useForm<
+    CreateRefundFormSchemaInputType,
+    any,
+    CreateRefundFormSchemaOutputType
+  >({
+    resolver: zodResolver(createRefundFormSchema),
     defaultValues: {
       title: undefined,
       category: undefined,
@@ -59,8 +70,13 @@ export function PageRefundCreate() {
     formState: { errors },
   } = methods;
 
-  function onHandleSubmit(payload: FormSchemaOutputType) {
-    console.log(payload);
+  async function onHandleSubmit(payload: CreateRefundFormSchemaOutputType) {
+    try {
+      await createRefund(payload);
+      navigate("/");
+    } catch (error) {
+      console.log(error);
+    }
   }
 
   return (
@@ -86,18 +102,18 @@ export function PageRefundCreate() {
             {...register("title")}
             error={methods.formState.errors.title?.message}
           />
-          <div className="grid grid-cols-[1fr_30%]  gap-4">
+          <div className="grid grid-cols-[1fr_30%] gap-4">
             <Select
               name="category"
               label="Categoria"
               placeholder="Selecione"
               title="Selecione uma categoria"
               items={[
-                { title: "Alimentação ", value: "alimentation " },
-                { title: " Hospedagem", value: "accommodation " },
-                { title: " Transporte", value: "transport " },
-                { title: "Serviços ", value: " services" },
-                { title: "Outros ", value: "others" },
+                { title: "Alimentação", value: "food" },
+                { title: "Hospedagem", value: "hosting" },
+                { title: "Transporte", value: "transport" },
+                { title: "Serviços", value: "services" },
+                { title: "Outros", value: "other" },
               ]}
               error={errors.category?.message}
             />
