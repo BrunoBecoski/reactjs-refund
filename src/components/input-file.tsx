@@ -78,7 +78,7 @@ export function InputFile({
       </label>
 
       <div className="h-3.5">
-        {error && <span className="text-[0.625rem] text-red-500">{error}</span>}
+        {error && <span className="text-[0.625rem] text-red-100">{error}</span>}
       </div>
     </div>
   );
